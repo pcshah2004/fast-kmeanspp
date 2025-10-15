@@ -108,7 +108,7 @@ class KMeans(BaseEstimator, ClusterMixin):
         self : object
             Fitted estimator.
         """
-        X = self._validate_data(X, accept_sparse=False, dtype=np.float64)
+        X = check_array(X, accept_sparse=False, dtype=np.float64, ensure_2d=True)
 
         # Get random state
         random_state = check_random_state(self.random_state)

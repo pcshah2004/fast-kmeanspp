@@ -77,6 +77,9 @@ def example_compare_sklearn():
     print(f"  Inertia: {fast_kmeans.inertia_:.2f}")
 
     print(f"\nSpeedup: {sklearn_time/fast_time:.2f}x")
+    print("\nNote: Inertia values may differ due to different RNG implementations")
+    print("(sklearn uses NumPy's RNG, we use C++ std::mt19937_64).")
+    print("Both produce valid k-means++ initializations!")
 
 
 def example_scalability():
